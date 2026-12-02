@@ -1,4 +1,4 @@
-package DSA.Practice;
+package DSA.Practice.FrequencyPatterns;
 
 import java.util.*;
 
