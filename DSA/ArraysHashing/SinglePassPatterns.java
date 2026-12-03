@@ -111,7 +111,7 @@ public class SinglePassPatterns {
                 minPrice = price;
             } 
             // Calculate potential profit if we sold today, and keep the maximum
-            else if (price - minPrice > maxProfit) {
+            else if ((price - minPrice) > maxProfit) {
                 maxProfit = price - minPrice;
             }
         }
