@@ -11,6 +11,25 @@ import java.util.Arrays;
 public class ContainerWithMostWater {
 
     // =====================================================
+    // MAIN METHOD
+    // Run both approaches using the same input.
+    // =====================================================
+
+    public static void main(String[] args) {
+
+        int[] height = { 1, 8, 6, 2, 5, 4, 8, 3, 7 };
+        System.out.println("Heights: " + Arrays.toString(height));
+
+        // Run the brute-force approach.
+        int bruteForceAnswer = maxAreaBruteForce(height);
+        System.out.println("Brute Force Maximum Area: " + bruteForceAnswer);
+
+        // Run the optimal two-pointer approach.
+        int twoPointerAnswer = maxAreaTwoPointers(height);
+        System.out.println("Two Pointers Maximum Area: " + twoPointerAnswer);
+    }
+
+    // =====================================================
     // APPROACH 1: BRUTE FORCE
     // Time Complexity: O(n^2)
     // Auxiliary Space: O(1)
@@ -69,22 +88,5 @@ public class ContainerWithMostWater {
     }
 
 
-    // =====================================================
-    // MAIN METHOD
-    // Run both approaches using the same input.
-    // =====================================================
-
-    public static void main(String[] args) {
-
-        int[] height = { 1, 8, 6, 2, 5, 4, 8, 3, 7 };
-        System.out.println("Heights: " + Arrays.toString(height));
-
-        // Run the brute-force approach.
-        int bruteForceAnswer = maxAreaBruteForce(height);
-        System.out.println("Brute Force Maximum Area: " + bruteForceAnswer);
-
-        // Run the optimal two-pointer approach.
-        int twoPointerAnswer = maxAreaTwoPointers(height);
-        System.out.println("Two Pointers Maximum Area: " + twoPointerAnswer);
-    }
+    
 }
