@@ -16,6 +16,23 @@ import java.util.Set;
 public class ThreeSum {
 
     // =====================================================
+    // MAIN METHOD
+    // Run all approaches using the same input.
+    // =====================================================
+
+    public static void main(String[] args) {
+
+        int[] nums = { -1, 0, 1, 2, -1, -4 };
+
+        System.out.println("Input: " + Arrays.toString(nums));
+
+        // Clone so sorting in later approaches does not affect earlier ones.
+        System.out.println("Brute Force:  " + threeSumBruteForce(nums.clone()));
+        System.out.println("HashSet:      " + threeSumHashSet(nums.clone()));
+        System.out.println("Two Pointers: " + threeSumTwoPointers(nums.clone()));
+    }
+
+    // =====================================================
     // APPROACH 1: BRUTE FORCE
     // Time Complexity: O(n^3)
     // Auxiliary Space: O(t) for the set of unique triplets
@@ -47,7 +64,6 @@ public class ThreeSum {
         return new ArrayList<>(uniqueTriplets); // Convert the set into a list for the required return type.
     }
 
-
     // =====================================================
     // APPROACH 2: SORT + HASHSET
     // Time Complexity: O(n^2)
@@ -68,7 +84,7 @@ public class ThreeSum {
             }
 
             int needed = -nums[i]; // We need two numbers that sum to -nums[i].
-            Set<Integer> seen = new HashSet<>();  // Store values seen in the remaining subarray.
+            Set<Integer> seen = new HashSet<>(); // Store values seen in the remaining subarray.
 
             // Scan the remaining numbers after i.
             for (int j = i + 1; j < nums.length; j++) {
@@ -88,7 +104,6 @@ public class ThreeSum {
 
         return new ArrayList<>(uniqueTriplets);
     }
-
 
     // =====================================================
     // APPROACH 3: SORT + TWO POINTERS (OPTIMAL)
@@ -145,7 +160,7 @@ public class ThreeSum {
                 } else if (sum < needed) {
                     left++; // Current pair is too small, so increase it.
                 } else {
-                    right--;  // Current pair is too large, so decrease it.
+                    right--; // Current pair is too large, so decrease it.
                 }
             }
         }
@@ -153,21 +168,4 @@ public class ThreeSum {
         return result;
     }
 
-
-    // =====================================================
-    // MAIN METHOD
-    // Run all approaches using the same input.
-    // =====================================================
-
-    public static void main(String[] args) {
-
-        int[] nums = { -1, 0, 1, 2, -1, -4 };
-
-        System.out.println("Input: " + Arrays.toString(nums));
-
-        // Clone so sorting in later approaches does not affect earlier ones.
-        System.out.println("Brute Force:  " + threeSumBruteForce(nums.clone()));
-        System.out.println("HashSet:      " + threeSumHashSet(nums.clone()));
-        System.out.println("Two Pointers: " + threeSumTwoPointers(nums.clone()));
-    }
 }

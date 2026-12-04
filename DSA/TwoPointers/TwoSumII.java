@@ -13,6 +13,32 @@ import java.util.Map;
 public class TwoSumII {
 
     // =====================================================
+    // MAIN METHOD
+    // Run all three approaches using the same input.
+    // =====================================================
+
+    public static void main(String[] args) {
+
+        int[] numbers = { 2, 7, 11, 15 };
+        int target = 9;
+
+        System.out.println("Input: " + Arrays.toString(numbers));
+        System.out.println("Target: " + target);
+
+        // Run brute-force approach.
+        int[] bruteForceAnswer = twoSumBruteForce(numbers, target);
+        System.out.println("Brute Force: " + Arrays.toString(bruteForceAnswer));
+
+        // Run HashMap approach.
+        int[] hashMapAnswer = twoSumHashMap(numbers, target);
+        System.out.println("HashMap: " + Arrays.toString(hashMapAnswer));
+
+        // Run optimal two-pointer approach.
+        int[] twoPointerAnswer = twoSumTwoPointers(numbers, target);
+        System.out.println("Two Pointers: " + Arrays.toString(twoPointerAnswer));
+    }
+
+    // =====================================================
     // APPROACH 1: BRUTE FORCE
     // Time Complexity: O(n^2)
     // Auxiliary Space: O(1)
@@ -36,7 +62,6 @@ public class TwoSumII {
 
         return new int[] { -1, -1 }; // Defensive fallback: problem guarantees one solution.
     }
-
 
     // =====================================================
     // APPROACH 2: HASHMAP
@@ -101,31 +126,4 @@ public class TwoSumII {
         return new int[] { -1, -1 };
     }
 
-
-    // =====================================================
-    // MAIN METHOD
-    // Run all three approaches using the same input.
-    // =====================================================
-
-    public static void main(String[] args) {
-
-        int[] numbers = { 2, 7, 11, 15 };
-        int target = 9;
-
-        System.out.println("Input: " + Arrays.toString(numbers));
-        System.out.println("Target: " + target);
-
-        // Run brute-force approach.
-        int[] bruteForceAnswer = twoSumBruteForce(numbers, target);
-        System.out.println("Brute Force: " + Arrays.toString(bruteForceAnswer));
-
-        // Run HashMap approach.
-        int[] hashMapAnswer = twoSumHashMap(numbers, target);
-        System.out.println("HashMap: " + Arrays.toString(hashMapAnswer));
-
-        // Run optimal two-pointer approach.
-        int[] twoPointerAnswer = twoSumTwoPointers(numbers, target);
-        System.out.println("Two Pointers: " + Arrays.toString(twoPointerAnswer));
-    }
 }
-
