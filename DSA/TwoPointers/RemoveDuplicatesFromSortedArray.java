@@ -15,6 +15,30 @@ import java.util.Set;
 public class RemoveDuplicatesFromSortedArray {
 
     // =====================================================
+    // MAIN METHOD
+    // =====================================================
+
+    public static void main(String[] args) {
+
+        int[] example = { 0, 0, 1, 1, 1, 2, 2, 3, 3, 4 };
+
+        int[] bruteInput = example.clone();
+        int[] optimalInput = example.clone();
+
+        System.out.println("Input: " + Arrays.toString(example));
+
+        int bruteLength = removeDuplicatesBruteForce(bruteInput);
+        System.out.println("Brute Force length:  " + bruteLength);
+        System.out.print("Brute Force array:   ");
+        printFirstK(bruteInput, bruteLength);
+
+        int optimalLength = removeDuplicatesTwoPointers(optimalInput);
+        System.out.println("Two Pointers length: " + optimalLength);
+        System.out.print("Two Pointers array:  ");
+        printFirstK(optimalInput, optimalLength);
+    }
+
+    // =====================================================
     // APPROACH 1: BRUTE FORCE (EXTRA LIST / SET)
     // Time Complexity: O(n)
     // Auxiliary Space: O(n)
@@ -37,7 +61,6 @@ public class RemoveDuplicatesFromSortedArray {
 
         return uniqueValues.size(); // The new logical length is the number of unique values.
     }
-
 
     // =====================================================
     // APPROACH 2: TWO POINTERS — READ / WRITE (OPTIMAL)
@@ -67,7 +90,6 @@ public class RemoveDuplicatesFromSortedArray {
         return writeIndex + 1; // Unique items occupy indices 0 through writeIndex inclusive.
     }
 
-
     // =====================================================
     // HELPER — print first k elements only (for debugging)
     // =====================================================
@@ -80,28 +102,4 @@ public class RemoveDuplicatesFromSortedArray {
         System.out.println(visible);
     }
 
-
-    // =====================================================
-    // MAIN METHOD
-    // =====================================================
-
-    public static void main(String[] args) {
-
-        int[] example = { 0, 0, 1, 1, 1, 2, 2, 3, 3, 4 };
-
-        int[] bruteInput = example.clone();
-        int[] optimalInput = example.clone();
-
-        System.out.println("Input: " + Arrays.toString(example));
-
-        int bruteLength = removeDuplicatesBruteForce(bruteInput);
-        System.out.println("Brute Force length:  " + bruteLength);
-        System.out.print("Brute Force array:   ");
-        printFirstK(bruteInput, bruteLength);
-
-        int optimalLength = removeDuplicatesTwoPointers(optimalInput);
-        System.out.println("Two Pointers length: " + optimalLength);
-        System.out.print("Two Pointers array:  ");
-        printFirstK(optimalInput, optimalLength);
-    }
 }

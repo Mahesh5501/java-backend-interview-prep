@@ -11,15 +11,33 @@ import java.util.Arrays;
 public class MergeSortedArray {
 
     // =====================================================
+    // MAIN METHOD
+    // =====================================================
+
+    public static void main(String[] args) {
+
+        int[] a = { 1, 2, 3 };
+        int[] b = { 2, 5, 6 };
+
+        System.out.println("Array a: " + Arrays.toString(a));
+        System.out.println("Array b: " + Arrays.toString(b));
+
+        int[] bruteForceAnswer = mergeBruteForce(a, b);
+        System.out.println("Brute Force:  " + Arrays.toString(bruteForceAnswer));
+
+        int[] twoPointersAnswer = mergeTwoPointers(a, b);
+        System.out.println("Two Pointers: " + Arrays.toString(twoPointersAnswer));
+    }
+
+    // =====================================================
     // SIMPLE PROBLEM: merge two sorted arrays
     //
-    // Input:  a = [1, 2, 3]
-    //         b = [2, 5, 6]
-    // Output:     [1, 2, 2, 3, 5, 6]
+    // Input: a = [1, 2, 3]
+    // b = [2, 5, 6]
+    // Output: [1, 2, 2, 3, 5, 6]
     //
     // Just two sorted arrays → one sorted result.
     // =====================================================
-
 
     // =====================================================
     // APPROACH 1: BRUTE FORCE
@@ -47,7 +65,6 @@ public class MergeSortedArray {
         return result;
     }
 
-
     // =====================================================
     // APPROACH 2: TWO POINTERS (OPTIMAL for sorted inputs)
     // Compare the current heads of both arrays.
@@ -58,10 +75,9 @@ public class MergeSortedArray {
 
     public static int[] mergeTwoPointers(int[] a, int[] b) {
 
-       
-        int[] result = new int[a.length + b.length];  // Final merged array.
-        int i = 0;  // i reads from array a.
-        int j = 0;  // j reads from array b.
+        int[] result = new int[a.length + b.length]; // Final merged array.
+        int i = 0; // i reads from array a.
+        int j = 0; // j reads from array b.
         int k = 0; // k writes into the result.
 
         // While both arrays still have unread numbers.
@@ -95,23 +111,4 @@ public class MergeSortedArray {
         return result;
     }
 
-
-    // =====================================================
-    // MAIN METHOD
-    // =====================================================
-
-    public static void main(String[] args) {
-
-        int[] a = { 1, 2, 3 };
-        int[] b = { 2, 5, 6 };
-
-        System.out.println("Array a: " + Arrays.toString(a));
-        System.out.println("Array b: " + Arrays.toString(b));
-
-        int[] bruteForceAnswer = mergeBruteForce(a, b);
-        System.out.println("Brute Force:  " + Arrays.toString(bruteForceAnswer));
-
-        int[] twoPointersAnswer = mergeTwoPointers(a, b);
-        System.out.println("Two Pointers: " + Arrays.toString(twoPointersAnswer));
-    }
 }

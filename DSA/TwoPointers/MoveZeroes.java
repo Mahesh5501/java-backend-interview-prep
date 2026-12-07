@@ -11,6 +11,26 @@ import java.util.Arrays;
 public class MoveZeroes {
 
     // =====================================================
+    // MAIN METHOD
+    // =====================================================
+
+    public static void main(String[] args) {
+
+        int[] example = { 0, 1, 0, 3, 12 };
+
+        int[] bruteInput = example.clone();
+        int[] optimalInput = example.clone();
+
+        System.out.println("Input:              " + Arrays.toString(example));
+
+        moveZeroesBruteForce(bruteInput);
+        System.out.println("Brute Force (extra): " + Arrays.toString(bruteInput));
+
+        moveZeroesTwoPointers(optimalInput);
+        System.out.println("Two Pointers:        " + Arrays.toString(optimalInput));
+    }
+    
+    // =====================================================
     // APPROACH 1: BRUTE FORCE (EXTRA ARRAY)
     // Time Complexity: O(n)
     // Auxiliary Space: O(n)
@@ -67,23 +87,5 @@ public class MoveZeroes {
     }
 
 
-    // =====================================================
-    // MAIN METHOD
-    // =====================================================
-
-    public static void main(String[] args) {
-
-        int[] example = { 0, 1, 0, 3, 12 };
-
-        int[] bruteInput = example.clone();
-        int[] optimalInput = example.clone();
-
-        System.out.println("Input:              " + Arrays.toString(example));
-
-        moveZeroesBruteForce(bruteInput);
-        System.out.println("Brute Force (extra): " + Arrays.toString(bruteInput));
-
-        moveZeroesTwoPointers(optimalInput);
-        System.out.println("Two Pointers:        " + Arrays.toString(optimalInput));
-    }
+    
 }
