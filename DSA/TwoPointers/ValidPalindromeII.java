@@ -9,6 +9,31 @@ See notes/Problem_07_Valid_Palindrome_II.md — every approach below matches the
 public class ValidPalindromeII {
 
     // =====================================================
+    // MAIN METHOD
+    // =====================================================
+
+    public static void main(String[] args) {
+
+        String[] testCases = {
+                "abca",
+                "aba",
+                "ab",
+                "eccentric",
+                "deeee"
+        };
+
+        for (String test : testCases) {
+            boolean brute = validPalindromeBruteForce(test);
+            boolean optimal = validPalindromeTwoPointers(test);
+
+            System.out.println("Input:  \"" + test + "\"");
+            System.out.println("Brute:   " + brute);
+            System.out.println("Optimal: " + optimal);
+            System.out.println();
+        }
+    }
+
+    // =====================================================
     // APPROACH 1: BRUTE FORCE (TRY DELETE EACH CHARACTER)
     // Time Complexity: O(n^2)
     // Auxiliary Space: O(n) for temporary strings
@@ -55,7 +80,6 @@ public class ValidPalindromeII {
         return true;
     }
 
-
     // =====================================================
     // APPROACH 2: TWO POINTERS + ONE SKIP BRANCH (OPTIMAL)
     // Time Complexity: O(n)
@@ -99,29 +123,4 @@ public class ValidPalindromeII {
         return true;
     }
 
-
-    // =====================================================
-    // MAIN METHOD
-    // =====================================================
-
-    public static void main(String[] args) {
-
-        String[] testCases = {
-                "abca",
-                "aba",
-                "ab",
-                "eccentric",
-                "deeee"
-        };
-
-        for (String test : testCases) {
-            boolean brute = validPalindromeBruteForce(test);
-            boolean optimal = validPalindromeTwoPointers(test);
-
-            System.out.println("Input:  \"" + test + "\"");
-            System.out.println("Brute:   " + brute);
-            System.out.println("Optimal: " + optimal);
-            System.out.println();
-        }
-    }
 }
