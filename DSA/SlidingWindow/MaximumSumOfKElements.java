@@ -15,6 +15,21 @@ See notes/Problem_01_Maximum_Sum_of_K_Elements.md — every approach below match
 
 public class MaximumSumOfKElements {
 
+    public static void main(String[] args) {
+        int[] nums = { 2, 1, 5, 1, 3, 2 };
+        int k = 3;
+
+        System.out.println("Array: " + Arrays.toString(nums) + ", k = " + k);
+        System.out.println("Brute:         " + maxSumBruteForce(nums, k));
+        System.out.println("Fixed window:  " + maxSumFixedWindow(nums, k));
+        System.out.println("Grow / shrink: " + maxSumGrowShrink(nums, k));
+        System.out.println();
+
+        int[] nums2 = { 2, 3, 4, 1 };
+        System.out.println("Array: " + Arrays.toString(nums2) + ", k = 2");
+        System.out.println("Fixed window:  " + maxSumFixedWindow(nums2, 2));
+    }
+
     // APPROACH 1: BRUTE FORCE (every window of size k)
     // Why: try every start index — always correct baseline.
     // Time: O(n * k)   Extra space: O(1)
@@ -82,18 +97,4 @@ public class MaximumSumOfKElements {
         return best;
     }
 
-    public static void main(String[] args) {
-        int[] nums = { 2, 1, 5, 1, 3, 2 };
-        int k = 3;
-
-        System.out.println("Array: " + Arrays.toString(nums) + ", k = " + k);
-        System.out.println("Brute:         " + maxSumBruteForce(nums, k));
-        System.out.println("Fixed window:  " + maxSumFixedWindow(nums, k));
-        System.out.println("Grow / shrink: " + maxSumGrowShrink(nums, k));
-        System.out.println();
-
-        int[] nums2 = { 2, 3, 4, 1 };
-        System.out.println("Array: " + Arrays.toString(nums2) + ", k = 2");
-        System.out.println("Fixed window:  " + maxSumFixedWindow(nums2, 2));
-    }
 }

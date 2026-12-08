@@ -16,6 +16,17 @@ See notes/Problem_03_Minimum_Size_Subarray_Sum.md — every approach below match
 
 public class MinimumSizeSubarraySum {
 
+    public static void main(String[] args) {
+        int[] nums = { 2, 3, 1, 2, 4, 3 };
+        System.out.println("target=7, nums=" + Arrays.toString(nums));
+        System.out.println("Brute:   " + minSubArrayLenBruteForce(7, nums));
+        System.out.println("Window:  " + minSubArrayLen(7, nums));
+        System.out.println();
+
+        System.out.println("target=4, nums=[1,4,4] -> " + minSubArrayLen(4, new int[] { 1, 4, 4 }));
+        System.out.println("target=20, nums=[1,2,3,4,5] -> " + minSubArrayLen(20, new int[] { 1, 2, 3, 4, 5 }));
+    }
+    
     // APPROACH 1: BRUTE FORCE (every subarray from each start)
     // Why: try every start, extend until sum >= target.
     // Time: O(n^2)   Extra space: O(1)
@@ -64,14 +75,4 @@ public class MinimumSizeSubarraySum {
         return best == Integer.MAX_VALUE ? 0 : best;
     }
 
-    public static void main(String[] args) {
-        int[] nums = { 2, 3, 1, 2, 4, 3 };
-        System.out.println("target=7, nums=" + Arrays.toString(nums));
-        System.out.println("Brute:   " + minSubArrayLenBruteForce(7, nums));
-        System.out.println("Window:  " + minSubArrayLen(7, nums));
-        System.out.println();
-
-        System.out.println("target=4, nums=[1,4,4] -> " + minSubArrayLen(4, new int[] { 1, 4, 4 }));
-        System.out.println("target=20, nums=[1,2,3,4,5] -> " + minSubArrayLen(20, new int[] { 1, 2, 3, 4, 5 }));
-    }
 }

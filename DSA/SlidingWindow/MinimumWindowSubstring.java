@@ -16,6 +16,13 @@ See notes/Problem_11_Minimum_Window_Substring.md — every approach below matche
 
 public class MinimumWindowSubstring {
 
+    public static void main(String[] args) {
+        System.out.println("Brute:  " + minWindowBruteForce("ADOBECODEBANC", "ABC"));
+        System.out.println("Window: " + minWindow("ADOBECODEBANC", "ABC"));
+        System.out.println("Window: " + minWindow("a", "a"));
+        System.out.println("Window: " + minWindow("a", "aa"));
+    }
+    
     // APPROACH 1: BRUTE FORCE (every start, grow until cover t)
     // Why: baseline — checks coverage per window.
     // Time: O(n^2 * |t|) typical   Extra space: O(|t|)
@@ -128,10 +135,4 @@ public class MinimumWindowSubstring {
         return bestLen == Integer.MAX_VALUE ? "" : s.substring(bestLeft, bestLeft + bestLen);
     }
 
-    public static void main(String[] args) {
-        System.out.println("Brute:  " + minWindowBruteForce("ADOBECODEBANC", "ABC"));
-        System.out.println("Window: " + minWindow("ADOBECODEBANC", "ABC"));
-        System.out.println("Window: " + minWindow("a", "a"));
-        System.out.println("Window: " + minWindow("a", "aa"));
-    }
 }
