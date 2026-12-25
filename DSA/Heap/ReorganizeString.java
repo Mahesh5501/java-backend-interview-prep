@@ -46,7 +46,7 @@ public class ReorganizeString {
         }
         StringBuilder result = new StringBuilder(s.length());
         while (result.length() < s.length()) {
-            int[] order = new int[26];
+            Integer[] order = new Integer[26];
             for (int i = 0; i < 26; i++) {
                 order[i] = i;
             }
