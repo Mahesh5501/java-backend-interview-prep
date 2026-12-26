@@ -2,8 +2,7 @@ package DSA.Practice.SinglePass;
 
 public class SecondLargest {
     public static void main(String[] args) {
-        // int[] arr = { 10, 5, 20, 8, 20 };
-        int[] arr = { 10, 10, 10 };
+        int[] arr = { 10, 5, 20, 8, 20 };
         System.out.println("The Second Largest Element is : " + findSecondLargestElement(arr));
     }
 
