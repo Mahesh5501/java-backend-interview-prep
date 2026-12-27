@@ -15,6 +15,14 @@ See notes/Problem_06_Max_Consecutive_Ones_III.md — every approach below matche
 
 public class MaxConsecutiveOnesIII {
 
+     public static void main(String[] args) {
+        int[] nums = { 1, 1, 0, 0, 0, 0, 1 };
+        int k = 2;
+
+        System.out.println("Brute:  " + longestOnesBruteForce(nums.clone(), k));
+        System.out.println("Window: " + longestOnes(nums.clone(), k));
+    }
+
     // APPROACH 1: BRUTE FORCE (every subarray)
     // Why: count zeros per [start..end]; break when zeros > k.
     // Time: O(n^2)   Extra space: O(1)
@@ -63,12 +71,4 @@ public class MaxConsecutiveOnesIII {
         return best;
     }
 
-    public static void main(String[] args) {
-        int[] nums = { 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0 };
-        int k = 2;
-
-        System.out.println("nums = " + Arrays.toString(nums) + ", k = " + k);
-        System.out.println("Brute:  " + longestOnesBruteForce(nums.clone(), k));
-        System.out.println("Window: " + longestOnes(nums.clone(), k));
-    }
 }

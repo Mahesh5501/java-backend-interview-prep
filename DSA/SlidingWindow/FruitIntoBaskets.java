@@ -16,6 +16,12 @@ See notes/Problem_07_Fruit_Into_Baskets.md — every approach below matches the 
 
 public class FruitIntoBaskets {
 
+     public static void main(String[] args) {
+        System.out.println("Brute:  " + totalFruitBruteForce(new int[] { 1, 2, 1 }));
+        System.out.println("Window: " + totalFruit(new int[] { 1, 2, 1 }));
+        System.out.println("Window: " + totalFruit(new int[] { 0, 1, 2, 2 }));
+    }
+    
     // APPROACH 1: BRUTE FORCE (every starting index)
     // Why: extend end until more than 2 distinct types.
     // Time: O(n^2)   Extra space: O(1) — map size ≤ 3 briefly
@@ -63,9 +69,5 @@ public class FruitIntoBaskets {
         return best;
     }
 
-    public static void main(String[] args) {
-        System.out.println("Brute:  " + totalFruitBruteForce(new int[] { 1, 2, 1 }));
-        System.out.println("Window: " + totalFruit(new int[] { 1, 2, 1 }));
-        System.out.println("Window: " + totalFruit(new int[] { 0, 1, 2, 2 }));
-    }
+   
 }

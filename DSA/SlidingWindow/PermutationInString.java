@@ -15,6 +15,14 @@ See notes/Problem_08_Permutation_in_String.md — every approach below matches t
 
 public class PermutationInString {
 
+    public static void main(String[] args) {
+        String s1 = "ab";
+        String s2 = "eidbaooo";
+
+        System.out.println("Brute:  " + checkInclusionBruteForce(s1, s2));
+        System.out.println("Window: " + checkInclusion(s1, s2));
+    }
+
     // APPROACH 1: BRUTE FORCE (sort s1 and each window of s2)
     // Why: sorted window equals sorted pattern ⇔ permutation.
     // Time: O(n * k log k)   Extra space: O(k)
@@ -82,13 +90,5 @@ public class PermutationInString {
         return true;
     }
 
-    public static void main(String[] args) {
-        String s1 = "ab";
-        String s2 = "eidbaooo";
-
-        System.out.println("s1 = \"" + s1 + "\", s2 = \"" + s2 + "\"");
-        System.out.println("Brute:  " + checkInclusionBruteForce(s1, s2));
-        System.out.println("Window: " + checkInclusion(s1, s2));
-        System.out.println("Window: " + checkInclusion("ab", "eidboaoo"));
-    }
+    
 }
