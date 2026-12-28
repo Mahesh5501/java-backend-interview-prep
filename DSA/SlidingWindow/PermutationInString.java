@@ -19,8 +19,8 @@ public class PermutationInString {
         String s1 = "ab";
         String s2 = "eidbaooo";
 
-        System.out.println("Brute:  " + checkInclusionBruteForce(s1, s2));
-        System.out.println("Window: " + checkInclusion(s1, s2));
+        System.out.println("Brute Force:  " + checkInclusionBruteForce(s1, s2));
+        System.out.println("Sliding Window: " + checkInclusion(s1, s2));
     }
 
     // APPROACH 1: BRUTE FORCE (sort s1 and each window of s2)
@@ -61,34 +61,29 @@ public class PermutationInString {
             need[s1.charAt(i) - 'a']++;
         }
 
+        int left = 0;
         int k = s1.length();
 
         for (int right = 0; right < s2.length(); right++) {
+
+            // Add current character
             window[s2.charAt(right) - 'a']++;
 
-            int left = right - k + 1;
-            if (left < 0) {
-                continue;
+            // Shrink if window size exceeds k
+            if (right - left + 1 > k) {
+                window[s2.charAt(left) - 'a']--;
+                left++;
             }
 
-            if (arraysEqual(need, window)) {
-                return true;
+            // Compare only when window size is k
+            if (right - left + 1 == k) {
+                if (Arrays.equals(need, window)) {
+                    return true;
+                }
             }
-
-            window[s2.charAt(left) - 'a']--;
         }
 
         return false;
     }
 
-    private static boolean arraysEqual(int[] a, int[] b) {
-        for (int i = 0; i < a.length; i++) {
-            if (a[i] != b[i]) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    
 }
