@@ -26,7 +26,7 @@ public class FindAllAnagramsInAString {
 
     // APPROACH 1: BRUTE FORCE (sort each window)
     // Why: same as Permutation in String — collect all matching starts.
-    // Time: O(n * k log k)   Extra space: O(k)
+    // Time: O(n * k log k) Extra space: O(k)
     public static List<Integer> findAnagramsBruteForce(String s, String p) {
         List<Integer> answer = new ArrayList<>();
         if (p.length() > s.length()) {
@@ -50,7 +50,7 @@ public class FindAllAnagramsInAString {
 
     // APPROACH 2: FIXED WINDOW + int[26] FREQUENCY (OPTIMAL)
     // Why: on match, record window left index; slide counts in O(1).
-    // Time: O(n)   Extra space: O(1)
+    // Time: O(n) Extra space: O(1)
     public static List<Integer> findAnagrams(String s, String p) {
         List<Integer> answer = new ArrayList<>();
         if (p.length() > s.length()) {
@@ -65,20 +65,20 @@ public class FindAllAnagramsInAString {
         }
 
         int k = p.length();
+        int left = 0;
 
         for (int right = 0; right < s.length(); right++) {
             window[s.charAt(right) - 'a']++;
 
-            int left = right - k + 1;
-            if (left < 0) {
-                continue;
+            if (right - left + 1 > k) {
+                window[s.charAt(left) - 'a']--;
+                left++;
             }
 
             if (Arrays.equals(need, window)) {
                 answer.add(left);
             }
 
-            window[s.charAt(left) - 'a']--;
         }
 
         return answer;
