@@ -9,13 +9,20 @@ Problem: Find All Anagrams in a String (LeetCode 438)
 
 Return all start indices where a window of s is an anagram of p.
 
-Examples:
-  s = "cbaebabacd", p = "abc" → [0, 6]
+Examples:  s = "cbaebabacd", p = "abc" → [0, 6]
 
 See notes/Problem_09_Find_All_Anagrams.md — every approach below matches the note.
 */
 
 public class FindAllAnagramsInAString {
+
+    public static void main(String[] args) {
+        String s = "cbaebabacd";
+        String p = "abc";
+
+        System.out.println("Brute:  " + findAnagramsBruteForce(s, p));
+        System.out.println("Window: " + findAnagrams(s, p));
+    }
 
     // APPROACH 1: BRUTE FORCE (sort each window)
     // Why: same as Permutation in String — collect all matching starts.
@@ -67,7 +74,7 @@ public class FindAllAnagramsInAString {
                 continue;
             }
 
-            if (arraysEqual(need, window)) {
+            if (Arrays.equals(need, window)) {
                 answer.add(left);
             }
 
@@ -77,21 +84,4 @@ public class FindAllAnagramsInAString {
         return answer;
     }
 
-    private static boolean arraysEqual(int[] a, int[] b) {
-        for (int i = 0; i < a.length; i++) {
-            if (a[i] != b[i]) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public static void main(String[] args) {
-        String s = "cbaebabacd";
-        String p = "abc";
-
-        System.out.println("s = \"" + s + "\", p = \"" + p + "\"");
-        System.out.println("Brute:  " + findAnagramsBruteForce(s, p));
-        System.out.println("Window: " + findAnagrams(s, p));
-    }
 }
